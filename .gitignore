@@ -1,0 +1,23 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.wsuo
+
+# Build outputs
+[Bb]in/
+[Oo]bj/
+
+# SQL Server database files
+*.mdf
+*.ndf
+*.ldf
+*.bak
+
+# Environment variables
+.env
+.env.local
+
+# Operating systems
+.DS_Store
+Thumbs.db
