@@ -12,7 +12,8 @@ FROM (
 		(N'Printer'),
 		(N'Docking Station'),
 		(N'Network Device'),
-		(N'Peripheral')
+		(N'Peripheral'),
+		(N'Server')
 ) AS Source (Name)
 WHERE NOT EXISTS (
 	SELECT 1
