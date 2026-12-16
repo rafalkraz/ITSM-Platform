@@ -1,8 +1,17 @@
 USE ITSM;
 GO
 
+CREATE SEQUENCE dbo.TicketNumberSequence
+	AS INT
+	START WITH 100000
+	INCREMENT BY 1
+	NO CYCLE;
+
 CREATE TABLE dbo.Tickets (
 	TicketId INT IDENTITY(1,1) NOT NULL,
+	TicketNumber INT NOT NULL
+		CONSTRAINT DF_Tickets_TicketNumber
+			DEFAULT (NEXT VALUE FOR dbo.TicketNumberSequence),
 	Title NVARCHAR(200) NOT NULL,
 	Description NVARCHAR(500) NOT NULL,
 	Priority TINYINT NOT NULL,
@@ -43,5 +52,11 @@ CREATE TABLE dbo.Tickets (
 		CHECK (Priority BETWEEN 1 AND 4),
 
 	CONSTRAINT CK_Tickets_ResolvedAt
-		CHECK (ResolvedAt >= CreatedAt)
+		CHECK (ResolvedAt >= CreatedAt),
+
+	CONSTRAINT CK_Tickets_TicketNumber
+		CHECK (TicketNumber > 0),
+
+	CONSTRAINT UQ_Tickets_TicketNumber
+		UNIQUE (TicketNumber)
 );
