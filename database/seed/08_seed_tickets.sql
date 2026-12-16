@@ -3,8 +3,9 @@ GO
 
 DECLARE @Now DATETIME2 = SYSUTCDATETIME(); 
 
-INSERT INTO dbo.Tickets (Title, Description, Priority, CreatedAt, ResolvedAt, CreatedById, AssignedToId, TicketCategoryId, AssetId, StatusId)
+INSERT INTO dbo.Tickets (TicketNumber, Title, Description, Priority, CreatedAt, ResolvedAt, CreatedById, AssignedToId, TicketCategoryId, AssetId, StatusId)
 SELECT
+    Source.TicketNumber,
     Source.Title,
     Source.Description,
     Source.Priority,
@@ -18,6 +19,7 @@ SELECT
 FROM (
 	VALUES
     (
+        1,
         N'Laptop does not start',
         N'Laptop does not respond after pressing the power button.',
         2,
@@ -30,6 +32,7 @@ FROM (
         N'Open'
     ),
     (
+        2,
         N'Outlook cannot connect',
         N'Outlook cannot connect to the mail server and does not receive new messages.',
         2,
@@ -42,6 +45,7 @@ FROM (
         N'In Progress'
     ),
     (
+        3,
         N'Password reset request',
         N'User has forgotten the password and requests a password reset.',
         3,
@@ -54,6 +58,7 @@ FROM (
         N'Resolved'
     ),
     (
+        4,
         N'VPN connection failure',
         N'User cannot establish a VPN connection to the corporate network.',
         2,
@@ -66,6 +71,7 @@ FROM (
         N'In Progress'
     ),
     (
+        5,
         N'Printer offline',
         N'Office printer appears offline despite being connected to the network.',
         3,
@@ -78,6 +84,7 @@ FROM (
         N'Pending'
     ),
     (
+        6,
         N'Microsoft Teams crashes',
         N'Microsoft Teams closes unexpectedly during video meetings.',
         3,
@@ -90,6 +97,7 @@ FROM (
         N'Open'
     ),
     (
+        7,
         N'Suspicious email received',
         N'User received a suspicious email containing a potentially malicious attachment.',
         1,
@@ -102,6 +110,7 @@ FROM (
         N'In Progress'
     ),
     (
+        8,
         N'External monitor not detected',
         N'External monitor is not detected when connected to the docking station.',
         3,
@@ -114,6 +123,7 @@ FROM (
         N'Resolved'
     ),
     (
+        9,
         N'New employee account request',
         N'New employee requires a domain account and Microsoft 365 access.',
         3,
@@ -126,6 +136,7 @@ FROM (
         N'Closed'
     ),
     (
+        10,
         N'Slow internet connection',
         N'User experiences slow internet speeds and intermittent connectivity issues.',
         3,
@@ -138,6 +149,7 @@ FROM (
         N'Pending'
     ),
     (
+        11,
         N'Software installation request',
         N'User requests installation of additional software required for daily work.',
         4,
@@ -150,6 +162,7 @@ FROM (
         N'Open'
     ),
     (
+        12,
         N'Laptop battery issue',
         N'Laptop battery discharges rapidly and does not hold a charge.',
         3,
@@ -162,6 +175,7 @@ FROM (
         N'Closed'
     ),
     (
+        13,
         N'Shared mailbox access request',
         N'User requires access to a shared departmental mailbox.',
         3,
@@ -174,6 +188,7 @@ FROM (
         N'Resolved'
     ),
     (
+        14,
         N'Network switch failure',
         N'Network switch stopped responding, causing connectivity loss for multiple users.',
         1,
@@ -186,6 +201,7 @@ FROM (
         N'Resolved'
     ),
     (
+        15,
         N'Missing desktop shortcut',
         N'Application shortcut disappeared from the desktop after a system update.',
         4,
@@ -198,6 +214,7 @@ FROM (
         N'Closed'
     ),
     (
+        16,
         N'Account locked',
         N'User account was locked after multiple unsuccessful login attempts.',
         2,
@@ -210,6 +227,7 @@ FROM (
         N'Resolved'
     ),
     (
+        17,
         N'Printer paper jam',
         N'Printer repeatedly reports a paper jam during document printing.',
         3,
@@ -222,6 +240,7 @@ FROM (
         N'Closed'
     ),
     (
+        18,
         N'Mobile device configuration',
         N'User requests configuration of a mobile device for corporate email and applications.',
         4,
@@ -234,6 +253,7 @@ FROM (
         N'Pending'
     ),
     (
+        19,
         N'Antivirus warning',
         N'Endpoint protection software detected a potentially unwanted application.',
         2,
@@ -246,6 +266,7 @@ FROM (
         N'In Progress'
     ),
     (
+        20,
         N'Duplicate support request',
         N'Ticket was identified as a duplicate of an existing support request.',
         4,
@@ -258,6 +279,7 @@ FROM (
         N'Cancelled'
     )
 ) AS Source (
+    TicketNumber,
     Title,
     Description,
     Priority,
@@ -279,3 +301,8 @@ LEFT JOIN dbo.Assets AS A
     ON A.AssetTag = Source.AssetTag
 INNER JOIN dbo.StatusCategories AS SC
     ON SC.Name = Source.StatusName
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM dbo.Tickets AS Target
+    WHERE Target.TicketNumber = Source.TicketNumber
+);
